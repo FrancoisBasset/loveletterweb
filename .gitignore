@@ -1,0 +1,8 @@
+node_modules/
+*.tar.gz
+*.log
+.DS_Store
+.sites-runtime/
+dist/server/
+dist/.openai/
+dist/table-scene.js
