@@ -1,0 +1,266 @@
+/* The fixed camera projects the furniture and individual cards. Controls, text,
+   and the coordinate system used for card flights stay in screen space. */
+html[data-table-view="3d"] .game-shell {
+  --table-pitch: 27deg;
+  --board-pitch: 25deg;
+  --board-top: 7%;
+  --board-inset: 6%;
+  --board-bottom: 7%;
+  --board-radius: 46% / 23%;
+  --board-projection: perspective(max(1150px, 175dvh)) rotateX(var(--board-pitch));
+  --card-stock: #e4cb98;
+  overflow-x: clip;
+  background: radial-gradient(ellipse at 50% 36%, #54302c 0%, #28171d 56%, #120c11 88%);
+}
+
+html[data-table-view="3d"] .game {
+  isolation: isolate;
+}
+
+html[data-table-view="3d"] .game::before,
+html[data-table-view="3d"] .game::after {
+  content: "";
+  position: absolute;
+  inset: var(--board-top) var(--board-inset) var(--board-bottom);
+  border-radius: var(--board-radius);
+  transform: var(--board-projection);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* The two outlines share one projection: brass inlay on velvet and a thick,
+   polished wooden rail that catches the light at the front edge. */
+html[data-table-view="3d"] .game::before {
+  z-index: -2;
+  border: clamp(6px, .8vw, 12px) solid #6e4232;
+  background:
+    radial-gradient(ellipse at 33% 18%, #dba86b1f, transparent 47%),
+    linear-gradient(145deg, #39172555, #4a19244a 54%, #220e19a6),
+    url("./assets/board.webp") center / cover;
+  box-shadow:
+    inset 0 0 0 2px #c79a59, inset 0 0 0 5px #2c1018,
+    inset 0 10px 26px #1e0612aa, inset 0 -4px 18px #140911b8,
+    0 1px 0 1px #b9865b, 0 4px 0 1px #613727,
+    0 9px 0 1px #744831, 0 11px 0 1px #b17b4b,
+    0 17px 0 1px #3b241f, 0 22px 0 0 #2b1a19,
+    0 39px 28px -8px #070509cc;
+}
+
+html[data-table-view="3d"] .game::after {
+  margin: clamp(12px, 1.4vw, 20px);
+  border: 1px solid #edc98266;
+  box-shadow: inset 0 0 0 3px #47172070, inset 0 0 0 4px #deb87740;
+}
+
+html[data-table-view="3d"] .player-heading,
+html[data-table-view="3d"] .card-caption,
+html[data-table-view="3d"] .human-name,
+html[data-table-view="3d"] .action-title,
+html[data-table-view="3d"] .discard-caption,
+html[data-table-view="3d"] .table-recap {
+  text-shadow: 0 1px 3px #16070d, 0 2px 9px #16070da6;
+}
+
+html[data-table-view="3d"] .mini-hand .hand-slot {
+  transform: perspective(520px) rotateX(15deg) rotateZ(var(--seat-angle, 0deg));
+}
+html[data-table-view="3d"] .mini-hand .hand-slot + .hand-slot {
+  transform: perspective(520px) rotateX(15deg) rotateZ(calc(var(--seat-angle, 0deg) + 7deg));
+}
+html[data-table-view="3d"] .mini-hand .card-back {
+  box-shadow: 0 1px 0 var(--card-stock), 1px 3px 0 #684332, 2px 8px 8px #1606109e;
+}
+html[data-table-view="3d"] .game .draw-pile,
+html[data-table-view="3d"] .game .discard-slot,
+html[data-table-view="3d"] .game .reserve-card img,
+html[data-table-view="3d"] .game .removed-cards img,
+html[data-table-view="3d"] .game .effect-slot {
+  transform: perspective(720px) rotateX(var(--table-pitch));
+}
+html[data-table-view="3d"] .game .draw-pile:has(.pile-card) {
+  --depth: var(--stack-depth, 12px);
+  box-shadow: 0 1px 0 #664732,
+    0 calc(var(--depth) * .20) 0 var(--card-stock), 0 calc(var(--depth) * .28) 0 #896c4d,
+    0 calc(var(--depth) * .45) 0 #d5b98b, 0 calc(var(--depth) * .51) 0 #927453,
+    0 calc(var(--depth) * .70) 0 #dcc49b, 0 calc(var(--depth) * .76) 0 #6c4831,
+    0 calc(var(--depth) * .94) 0 #c2a679, 0 var(--depth) 0 #59402d,
+    3px calc(var(--depth) + 6px) 12px #180910bd;
+}
+html[data-table-view="3d"] .game .draw-pile:has(.empty-discard) {
+  background: none;
+  box-shadow: none;
+}
+html[data-table-view="3d"] .game .empty-discard {
+  color: #e7c794ab;
+  background: #290f1b36;
+  border: 1px dashed #e4bc786e;
+}
+html[data-table-view="3d"] .game .last-play img,
+html[data-table-view="3d"] .game .effect-slot:not(.is-inactive) img,
+html[data-table-view="3d"] .game .reserve-card img,
+html[data-table-view="3d"] .game .removed-cards img {
+  box-shadow: 0 1px 0 var(--card-stock), 0 2px 0 #604331, 1px 5px 7px #180910ad;
+}
+html[data-table-view="3d"] .game .pile-count { bottom: -10px; }
+
+html[data-table-view="3d"] .hand-card:first-child:not(:only-child) { --fan-angle: -4deg; }
+html[data-table-view="3d"] .hand-card:last-child:not(:only-child) { --fan-angle: 4deg; }
+html[data-table-view="3d"] .game .hand-card > img {
+  transform-origin: 50% 88%;
+  transform: translateY(var(--hand-lift, 0px)) perspective(760px) rotateX(-5deg) rotateZ(var(--fan-angle, 0deg));
+  box-shadow: 0 1px 0 var(--card-stock), 1px 3px 0 #72533b, 2px 9px 5px #1c0a1261, 3px 17px 19px #0b060cc4;
+}
+html[data-table-view="3d"] .hand-card:is([aria-pressed="true"], :focus-visible) { --hand-lift: -7px; }
+html[data-table-view="3d"] .game .hand-card:is([aria-pressed="true"], :focus-visible) > img {
+  outline: 2px solid #ffe6ac;
+  outline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-table-view="3d"] .hand-card.is-playable:hover { --hand-lift: -7px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-table-view="3d"] .game-shell:not(.motion-off) .hand-card > img {
+    transition: transform 180ms ease-out;
+  }
+}
+
+@media (min-width: 901px) {
+  html[data-table-view="3d"] .game-shell .game { padding-block-start: clamp(26px, 4dvh, 50px); }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(2):last-child) { column-gap: clamp(70px, 15vw, 200px); }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(3)) > :is(:first-child, :last-child) {
+    top: clamp(18px, 4dvh, 44px);
+  }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(2)) > :first-child { --seat-angle: 8deg; }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(2)) > :last-child { --seat-angle: -8deg; }
+}
+
+@media (max-width: 900px) {
+  html[data-table-view="3d"] .game-shell {
+    --board-top: calc(54px + env(safe-area-inset-top, 0px));
+    --board-inset: 12px;
+    --board-bottom: 5%;
+    --board-radius: 38% / 12%;
+    --board-pitch: 18deg;
+    --table-pitch: 21deg;
+  }
+  html[data-table-view="3d"] .game::before { border-width: 5px; }
+  html[data-table-view="3d"] .game::after { margin: 9px; }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(2):last-child) { column-gap: clamp(10px, 8vw, 70px); }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(3):last-child) > :is(:first-child, :last-child) { top: 7px; }
+  html[data-table-view="3d"] .game .hand { gap: 18px; }
+}
+
+/* On a phone, five opponents occupy two rows. Put their public effects beside
+   their hands so that the player's own hand stays within reach. */
+@media (max-width: 600px) {
+  html[data-table-view="3d"] .game .table-piles .reserve-zone {
+    left: max(8px, calc(50% - 180px));
+    flex-direction: column;
+    color: #edcfaa;
+    font-size: 12px;
+  }
+  html[data-table-view="3d"] .reserve-card { opacity: .94; }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(4)) .player-seat {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto auto;
+    justify-content: center;
+    justify-items: center;
+    align-content: start;
+    column-gap: 4px;
+  }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(4)) :is(.player-heading, .tokens) {
+    grid-column: 1 / -1;
+    max-width: 100%;
+  }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(4)) .mini-hand {
+    grid-row: 3;
+    grid-column: 1;
+  }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(4)) .active-effects {
+    grid-row: 3;
+    grid-column: 2;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    gap: 0;
+  }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(4)) .active-effects:has(.is-empty) { display: none; }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(4)) .player-seat:has(.is-empty) .mini-hand { grid-column: 1 / -1; }
+  html[data-table-view="3d"] .opponents:has(> :nth-child(4)) .effect-slot + .effect-slot { margin-left: -15px; }
+  html[data-table-view="3d"] .game:has(.opponents > :nth-child(4)):not(:has(.results-panel)) {
+    grid-template-rows: auto minmax(238px, 1fr) auto;
+  }
+  html[data-table-view="3d"] .game:has(.opponents > :nth-child(4)):not(:has(.results-panel)) .table-center {
+    min-height: 238px;
+  }
+}
+
+/* The canvas shares screen coordinates with the accessible game controls. */
+.table-surface {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  display: none;
+}
+
+html[data-table-view="3d"][data-table-renderer="three"] .table-surface { display: block; }
+html[data-table-renderer="three"] body::after { display: none; }
+html[data-table-renderer="three"] .game-shell { background: transparent; }
+html[data-table-renderer="three"] .game::before,
+html[data-table-renderer="three"] .game::after { content: none; }
+
+html[data-table-renderer="three"] .game img[data-mesh-ready] { opacity: 0 !important; }
+html[data-table-renderer="three"] .hand-slot.is-turning:has(img[data-mesh-ready])::after { visibility: hidden; }
+
+html[data-table-renderer="three"] .game :is(.draw-pile, .discard-slot, .effect-slot),
+html[data-table-renderer="three"] .game .mini-hand .hand-slot,
+html[data-table-renderer="three"] .game :is(.hand-card, .reserve-card, .removed-cards) > img {
+  transform: none;
+  transition: none;
+}
+
+html[data-table-renderer="three"] .game .draw-pile:has(img[data-mesh-ready]) {
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+/* Keep the bottom rail clear of card titles. Soft highlights stay attached to
+   the caption and pile counter while their physical cards turn or fan out. */
+html[data-table-renderer="three"] .game-shell .game {
+  padding-bottom: max(clamp(36px, 6dvh, 60px), env(safe-area-inset-bottom));
+}
+
+html[data-table-renderer="three"] .game .hand-card.is-playable .card-caption {
+  color: #ffe4ad;
+}
+
+html[data-table-renderer="three"] .game .hand-card[aria-pressed="true"] .card-caption {
+  font-weight: bold;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+html[data-table-renderer="three"] .game .hand-card:focus-visible {
+  outline: 2px solid #ffe4a3;
+  outline-offset: 3px;
+}
+
+html[data-table-renderer="three"] .game .draw-pile.can-draw:not(:focus-visible):has(img[data-mesh-ready]) {
+  outline: 0;
+}
+html[data-table-renderer="three"] .game .draw-pile.can-draw .pile-count {
+  color: #3a1720;
+  background: #e7c68e;
+  box-shadow: 0 0 0 2px #40202d, 0 1px 9px #241018;
+}
+
+html[data-table-renderer="three"] .game .discard-slot > button:has(img[data-mesh-ready]) {
+  background: transparent;
+  box-shadow: none;
+  border-color: transparent;
+}

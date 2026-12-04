@@ -1,0 +1,30 @@
+.card-flight[data-turn-down] .flight-card-inner { transform: rotateY(180deg); }
+.reserve-card.is-spent { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .game-shell:not(.motion-off) .hand-slot.is-turning {
+    position: relative;
+    perspective: 500px;
+  }
+  .game-shell:not(.motion-off) .hand-slot.is-turning img {
+    animation: guard-card-reveal var(--turn-duration) ease-in-out both;
+    backface-visibility: hidden;
+  }
+  .game-shell:not(.motion-off) .hand-slot.is-turning::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    background: url('./assets/back.webp') center / cover;
+    backface-visibility: hidden;
+    animation: guard-card-turn var(--turn-duration) ease-in-out both;
+  }
+}
+@keyframes guard-card-turn {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(180deg); }
+}
+@keyframes guard-card-reveal {
+  from { transform: rotateY(-180deg); }
+  to { transform: rotateY(0); }
+}

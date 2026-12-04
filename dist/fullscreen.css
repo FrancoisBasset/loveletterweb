@@ -1,0 +1,96 @@
+/* The root stays scrollable when a small screen cannot fit the whole table. */
+:root:fullscreen {
+  overflow-y: auto;
+  background: #23090f;
+}
+:root:fullscreen::backdrop { background: #23090f; }
+
+.floating-actions .fullscreen-button {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: max(10px, env(safe-area-inset-left, 0px));
+  width: 116px;
+  min-height: 44px;
+  height: 44px;
+  padding: 8px;
+  gap: 6px;
+  font-size: 14px;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+/* An installed fullscreen window is controlled by Android, outside the document API. */
+@media (display-mode: fullscreen) {
+  :root[data-android]:not(:fullscreen) .fullscreen-button { display: none; }
+}
+.fullscreen-button svg { flex: 0 0 18px; }
+.fullscreen-button:disabled { opacity: .65; cursor: wait; }
+
+@media (max-width: 900px) {
+  .floating-actions .fullscreen-button {
+    top: max(8px, env(safe-area-inset-top, 0px));
+  }
+  .game-shell .game {
+    padding-left: max(14px, env(safe-area-inset-left, 0px));
+    padding-right: max(14px, env(safe-area-inset-right, 0px));
+  }
+}
+
+/* Keep all five controls separate on the narrowest screens. */
+@media (max-width: 370px) {
+  .floating-actions .fullscreen-button { width: 44px; }
+  .fullscreen-button > span { display: none; }
+}
+
+.floating-actions .table-view-button {
+  position: fixed;
+  top: calc(max(10px, env(safe-area-inset-top, 0px)) + 50px);
+  left: max(10px, env(safe-area-inset-left, 0px));
+  width: 116px;
+  height: 44px;
+  min-height: 44px;
+  gap: 8px;
+  padding: 0 8px;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+.view-switch-track {
+  display: inline-flex;
+  align-items: center;
+  width: 23px;
+  height: 14px;
+  padding: 2px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  color: #d9b994;
+}
+.view-switch-track::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.table-view-button[aria-pressed="true"] .view-switch-track {
+  justify-content: flex-end;
+  background: #e7c184;
+  color: #3c1821;
+  border-color: #e7c184;
+}
+@media (max-width: 900px) {
+  .floating-actions .table-view-button {
+    top: max(8px, env(safe-area-inset-top, 0px));
+    left: calc(max(10px, env(safe-area-inset-left, 0px)) + 122px);
+    width: 93px;
+  }
+}
+@media (max-width: 460px) {
+  .floating-actions .fullscreen-button { width: 44px; }
+  .fullscreen-button > span, .table-view-label > span { display: none; }
+  .floating-actions .table-view-button {
+    left: calc(max(10px, env(safe-area-inset-left, 0px)) + 50px);
+    width: 62px;
+    gap: 5px;
+  }
+}

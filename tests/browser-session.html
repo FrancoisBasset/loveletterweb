@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><title>Love Letter · session de test indépendante</title>
+<style>html,body,iframe{border:0;margin:0;width:100%;height:100%;display:block}</style>
+<iframe credentialless title="Deuxième session de Love Letter"></iframe>
+<script>
+  // Chromium gives a credentialless frame its own storage partition for this document.
+  // Keep it alive when refreshing the game inside it during the reconnection test.
+  const frame = document.querySelector('iframe');
+  const room = new URLSearchParams(location.search).get('salon');
+  frame.src = room ? '/?salon=' + encodeURIComponent(room) : '/';
+</script></html>

@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "lang": "fr",
+  "name": "Love Letter · À la cour",
+  "short_name": "Love Letter",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "background_color": "#350e18",
+  "theme_color": "#350e18",
+  "icons": [
+    { "src": "./assets/icon-192.webp", "sizes": "192x192", "type": "image/webp" },
+    { "src": "./assets/icon-512.webp", "sizes": "512x512", "type": "image/webp" }
+  ]
+}
